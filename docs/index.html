@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Twenty-two tulips</title>
+<meta name="claude:search" content="An interactive 3D birthday gift set in a moonlit field of purple tulips. Tap twenty-two buds to make them bloom and reveal a note on each, while each one sends a star into the sky and night slowly turns to dawn. The flowers then gather into a wrapped bouquet, music plays, stars spell a greeting and a sealed letter opens. A digital flower bouquet and birthday card in violet and lilac.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cpath d='M40 50C24 48 22 32 27 20l8 9 5-13 5 13 8-9c5 12 3 28-13 30z' fill='%237d4bd1'/%3E%3Cpath d='M40 50v22' stroke='%235f8f66' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" aria-label="A moonlit field of purple tulips"></canvas>
+<header id="top"><h1>Twenty-two tulips for you</h1><p id="hint">No rush today. Touch the first one.</p></header>
+
+<section id="dock">
+  <div id="card" class="off" aria-live="polite"><button id="pic" aria-label="Make the photo bigger" hidden></button><h2 id="mon">Tulip 1</h2><p id="memo"></p><button id="say" hidden>Play my voice</button></div>
+  <div id="row">
+    <button id="next">Open the first bud</button>
+    <button id="skip" class="quiet">Preview: jump to bouquet</button>
+    <button id="read" hidden>Open your letter</button>
+    <button id="late" class="quiet" hidden>For later</button>
+    <button id="back" class="quiet" hidden>Send a tulip back</button>
+    <button id="again" class="quiet" hidden>Start over</button>
+  </div>
+</section>
+<button id="mute" class="quiet" aria-pressed="false">Sound on</button>
+
+<div id="veil" class="off" hidden role="dialog" aria-modal="true" aria-label="Your letter">
+  <div id="env"><div id="flap"></div>
+    <button id="seal" aria-label="Break the seal"><svg viewBox="0 0 44 44"><path d="M22 27C11 25 10 14 13 7l5 6 4-8 4 8 5-6c3 7 2 18-9 20z" fill="#d9c5f7"/><path d="M22 27v13M22 38c-6 0-9-4-10-9 6 0 9 3 10 9z" stroke="#d9c5f7" stroke-width="2.5" fill="#d9c5f7"/></svg></button>
+    <p>Touch the seal</p></div>
+  <article id="sheet" tabindex="-1"><div id="letter"></div><button id="close">Back to the bouquet</button></article>
+</div>
+
+<div id="gate" hidden><form id="gateF"><h2>This is only for you</h2><p id="hintPw"></p><input id="pw" type="password" autocomplete="current-password" aria-label="Password" placeholder="Password" required><button id="gateGo">Open</button><p id="gateMsg" role="status"></p></form></div>
+<dialog id="pop" aria-labelledby="popT"><h2 id="popT"></h2><p id="popP"></p><div class="opts" id="opts"></div><p id="words" hidden></p><button id="popX" class="quiet">Close</button></dialog>
+
+<script src="vendor/three.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
