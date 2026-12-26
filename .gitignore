@@ -1,0 +1,4 @@
+# The letter, notes, photos, song and voice. Never upload these unlocked.
+private/
+node_modules/
+.DS_Store
