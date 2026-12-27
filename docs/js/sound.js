@@ -43,12 +43,15 @@ export function createSound({ SONG, VOICE }, asset) {
   async function startSong() {
     if (!ac || songOn) return; songOn = true; const b = await buf.song;
     if (b) { const n = ac.createBufferSource(); n.buffer = b; n.loop = true; n.connect(music); n.start(); level($('veil').hidden ? .7 : .28, 4); return; }
-    /* stand-in: the birthday tune on a music box, three times through */
+    /* stand-in: the birthday tune on a music box, played on repeat */
     const G = 392, A = 440, B = 493.9, c = 523.3, d = 587.3, e = 659.3, f = 698.5, g = 784, q = .6;
     const mel = [[G, .75], [G, .25], [A, 1], [G, 1], [c, 1], [B, 2], [G, .75], [G, .25], [A, 1], [G, 1], [d, 1], [c, 2], [G, .75], [G, .25], [g, 1], [e, 1], [c, 1], [B, 1], [A, 2], [f, .75], [f, .25], [e, 1], [c, 1], [d, 1], [c, 4]];
     const ch = [[131, 196, 330], [196, 247, 294], [196, 247, 349], [131, 196, 330], [131, 196, 330], [175, 220, 262], [196, 262, 330], [131, 196, 262]];
+    /* schedule one pass at a time, a few seconds ahead. While the tab is hidden the audio
+       clock stops, so nothing piles up and the tune carries on when she comes back. */
     let t = ac.currentTime + .3;
-    for (let k = 0; k < 3; k++) { const t0 = t + q; for (const [h, l] of mel) { tone(h, t, .17, music, 1.1); t += l * q; } ch.forEach((x, i) => x.forEach((h, j) => tone(h, t0 + (i * 3 + j) * q, .07, music, .9))); }
+    const pass = () => { const t0 = t + q; for (const [h, l] of mel) { tone(h, t, .17, music, 1.1); t += l * q; } ch.forEach((x, i) => x.forEach((h, j) => tone(h, t0 + (i * 3 + j) * q, .07, music, .9))); };
+    pass(); setInterval(() => { if (t < ac.currentTime) t = ac.currentTime + .3; if (t - ac.currentTime < 4) pass(); }, 1000);
     level($('veil').hidden ? .8 : .3, 2);
   }
 
