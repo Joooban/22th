@@ -20,7 +20,7 @@ function copyCode() {
   if (!page.includes(tag)) stop('index.html lost its private/content.js line.');
   for (const f of ['js', 'vendor']) rmSync(at('docs', f), { recursive: true, force: true });
   writeFileSync(at('docs', 'index.html'), page.replace(tag, ''));
-  for (const f of ['style.css', 'js', 'vendor']) cpSync(at(f), at('docs', f), { recursive: true });
+  for (const f of ['style.css', 'preview.jpg', 'js', 'vendor']) cpSync(at(f), at('docs', f), { recursive: true });
   writeFileSync(at('docs', '.nojekyll'), '');
 }
 

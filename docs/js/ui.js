@@ -7,6 +7,9 @@ const BUDSVG = '<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 50C24 4
 export function createUI(GIFT, asset, PREVIEW, sound) {
   const { PHOTOS, NOTES, LATER, LETTER } = GIFT, { wake, note, level, hush } = sound;
 
+  /* the title lives in the locked content, so the public page never shows her nickname */
+  if (GIFT.TITLE) document.querySelector('#top h1').textContent = GIFT.TITLE;
+
   /* the letter, one word at a time */
   let wn = 0;
   for (const line of LETTER) {
@@ -67,7 +70,7 @@ export function createUI(GIFT, asset, PREVIEW, sound) {
   return {
     fillCard,
     /* the end of the story: the letter button and, once it is read, the extras */
-    endUI() { $('next').hidden = $('skip').hidden = true; $('read').hidden = $('again').hidden = false; $('late').hidden = !save.read; },
+    endUI() { $('next').hidden = $('skip').hidden = true; $('read').hidden = $('again').hidden = false; $('late').hidden = !save.read; $('tip').hidden = false; $('card').hidden = true; },
     /* no WebGL: skip the flowers and go straight to the letter */
     noGL() { $('hint').textContent = 'This device could not draw the flowers, but your letter is here.'; $('next').hidden = $('skip').hidden = true; $('read').hidden = false; },
     /* the open letter covers the whole screen, so the scene can rest */

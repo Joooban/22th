@@ -86,10 +86,11 @@ export function run(GIFT, sound, ui) {
 
   /* ---- touch: tap a bud to open it; in the bouquet, drag to turn it ---- */
   const cv = $('c');
-  function pick(x, y) {
+  /* the tulip nearest to a tap. any: also the open ones, for the finished bouquet */
+  function pick(x, y, any = false) {
     let best = null, bd = 1e9;
     for (const t of T) {
-      if (t.done || (count === 0 && t.i)) continue;
+      if (!any && (t.done || (count === 0 && t.i))) continue;
       t.head.getWorldPosition(tmp); tmp.y += .35; const r = tmp.distanceTo(cam.position); tmp.project(cam);
       const d = Math.hypot((tmp.x + 1) / 2 * innerWidth - x, (1 - tmp.y) / 2 * innerHeight - y), lim = Math.max(30, innerHeight * .95 / r);
       if (d < lim && d < bd) { bd = d; best = t; }
@@ -101,7 +102,29 @@ export function run(GIFT, sound, ui) {
     px = e.clientX / innerWidth * 2 - 1; py = e.clientY / innerHeight * 2 - 1;
     if (drag) { const d = e.clientX - drag.x; drag.x = e.clientX; drag.m += Math.abs(d); if (state.phase === 'bouquet') { vel = d * .008; spin += vel; } }
   };
-  cv.onpointerup = e => { if (drag && drag.m < 12 && state.phase !== 'bouquet') bloom(pick(e.clientX, e.clientY)); drag = null; };
+  cv.onpointerup = e => {
+    if (drag && drag.m < 12) {
+      if (state.phase !== 'bouquet') bloom(pick(e.clientX, e.clientY));
+      else if (st.wrap >= 1) reread(pick(e.clientX, e.clientY, true));
+    }
+    drag = null;
+  };
+
+  /* in the finished bouquet, a tap brings back that tulip's note. Notes went out in the order
+     she opened the tulips; any she never opened get the rest, in order. */
+  let shown = -1;
+  const noteOf = i => { const o = [...new Set(save.open)]; for (const t of T) if (!o.includes(t.i)) o.push(t.i); return o.indexOf(i); };
+  function reread(t) {
+    const c = $('card');
+    if (!t || t.i === shown) {
+      shown = -1; c.classList.add('off'); $('tip').hidden = false;
+      setTimeout(() => { if (shown < 0) c.hidden = true; }, 500); // out of the way once it has faded
+      return;
+    }
+    shown = t.i; ui.fillCard(noteOf(t.i)); $('tip').hidden = true;
+    c.hidden = false; c.offsetWidth; c.classList.remove('off');
+    fx.burst(t.head.getWorldPosition(V(0, 0, 0)).add(V(0, .3, 0)), 3, .5);
+  }
   cv.onpointercancel = () => drag = null;
 
   /* ---- frame ---- */

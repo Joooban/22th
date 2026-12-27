@@ -29,6 +29,7 @@ h1,h2{font-family:"Gilda Display",Georgia,serif;font-weight:400;line-height:1.05
 #card.big{grid-template-columns:minmax(0,1fr);text-align:center}#card.big #pic{grid-row:auto;width:min(300px,100%);margin:0 auto 14px;transform:none}
 #say{justify-self:center;margin-top:14px;min-height:44px;font-size:15px;background:#6a3fae;color:var(--paper);position:relative;z-index:1}
 #say:disabled{background:#d9c5f7;color:var(--ink);cursor:default}
+#tip{margin:0;font-size:15px;color:var(--lilac);text-align:center;text-shadow:0 1px 8px #170a2b,0 0 2px #170a2b}
 #row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .quiet{background:#43246f;color:var(--paper)}
 #mute{position:fixed;right:14px;top:14px;padding:0 16px;min-height:44px;font-size:14px}

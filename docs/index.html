@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Twenty-two tulips</title>
+<!-- link preview in chat apps. Public: keep it free of anything from private/ -->
+<meta property="og:title" content="Twenty-two tulips">
+<meta property="og:description" content="Something for you, bb.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://joooban.github.io/22th/">
+<meta property="og:image" content="https://joooban.github.io/22th/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#170a2b">
 <meta name="claude:search" content="An interactive 3D birthday gift set in a moonlit field of purple tulips. Tap twenty-two buds to make them bloom and reveal a note on each, while each one sends a star into the sky and night slowly turns to dawn. The flowers then gather into a wrapped bouquet, music plays, stars spell a greeting and a sealed letter opens. A digital flower bouquet and birthday card in violet and lilac.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cpath d='M40 50C24 48 22 32 27 20l8 9 5-13 5 13 8-9c5 12 3 28-13 30z' fill='%237d4bd1'/%3E%3Cpath d='M40 50v22' stroke='%235f8f66' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="vendor/fonts.css">
@@ -16,6 +26,7 @@
 
 <section id="dock">
   <div id="card" class="off" aria-live="polite"><button id="pic" aria-label="Make the photo bigger" hidden></button><h2 id="mon">Tulip 1</h2><p id="memo"></p><button id="say" hidden>Play my voice</button></div>
+  <p id="tip" hidden>Touch any tulip to read its note again.</p>
   <div id="row">
     <button id="next">Open the first bud</button>
     <button id="skip" class="quiet">Preview: jump to bouquet</button>
